@@ -103,7 +103,7 @@ export default function PatientDashboard() {
                     </div>
                     <div className="ml-auto text-right hidden sm:block">
                         <div className="text-sm opacity-75">Assigned Doctor</div>
-                        <div className="font-semibold">{patient.assignedDoctor}</div>
+                        <div className="font-semibold">{patient.attendingDoctor}</div>
                     </div>
                 </div>
             </div>

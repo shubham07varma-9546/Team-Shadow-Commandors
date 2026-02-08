@@ -54,8 +54,6 @@ function DashboardContent() {
 
 export default function DoctorDashboard() {
     return (
-        <SimulationProvider>
-            <DashboardContent />
-        </SimulationProvider>
+        <DashboardContent />
     );
 }

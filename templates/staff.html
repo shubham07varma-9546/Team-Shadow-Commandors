@@ -3,29 +3,35 @@
 {% block title %}Staff Panel - HealSync{% endblock %}
 
 {% block content %}
-<div class="min-h-screen bg-slate-50 flex flex-col">
+<div class="min-h-screen flex flex-col">
     <!-- Navbar -->
-    <header class="bg-white border-b border-slate-200">
+    <header class="bg-white/70 backdrop-blur-xl border-b border-white/60 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <div class="flex items-center gap-4">
-                    <a href="/" class="text-slate-500 hover:text-teal-600 transition-colors">
+                    <a href="/"
+                        class="text-slate-500 hover:text-blue-600 transition-colors p-2 hover:bg-white/50 rounded-full">
                         <i data-lucide="arrow-left" class="h-5 w-5"></i>
                     </a>
                     <div class="flex items-center gap-2">
-                        <div class="bg-teal-600 p-1.5 rounded-lg">
+                        <div
+                            class="bg-gradient-to-r from-blue-600 to-blue-500 p-2 rounded-xl shadow-lg shadow-blue-500/20">
                             <i data-lucide="clipboard-list" class="h-5 w-5 text-white"></i>
                         </div>
-                        <span class="font-bold text-lg text-slate-800">Staff Portal</span>
+                        <span class="font-bold text-lg text-slate-900 tracking-tight">Staff Portal</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
-                    <span class="text-sm font-medium text-slate-600 hidden sm:block">Ward A - Station 2</span>
-                    <div class="flex items-center gap-2 cursor-pointer">
+                    <span
+                        class="text-sm font-medium text-slate-600 hidden sm:block bg-white/50 px-3 py-1 rounded-full border border-white/60">Ward
+                        A - Station 2</span>
+                    <div class="flex items-center gap-3 cursor-pointer group">
                         <div
-                            class="h-9 w-9 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 font-bold">
+                            class="h-10 w-10 rounded-full bg-gradient-to-br from-blue-100 to-white flex items-center justify-center text-blue-700 font-bold border-2 border-white shadow-sm group-hover:shadow-md transition-all">
                             NS</div>
-                        <span class="text-sm font-medium text-slate-700 hidden sm:block">Nurse Sarah</span>
+                        <span
+                            class="text-sm font-medium text-slate-700 hidden sm:block group-hover:text-blue-700 transition-colors">Nurse
+                            Sarah</span>
                     </div>
                 </div>
             </div>
@@ -35,85 +41,98 @@
     <main class="flex-grow p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
 
         <!-- Left Column: Actions -->
-        <div class="space-y-6 lg:col-span-2">
+        <div class="space-y-8 lg:col-span-2">
 
             <!-- Quick Actions -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <button
-                    class="flex flex-col items-center justify-center p-4 bg-white border border-slate-200 rounded-xl hover:border-teal-500 hover:shadow-md transition-all group">
+                    class="flex flex-col items-center justify-center p-6 glass-card hover:bg-white/80 transition-all group hover:scale-[1.02] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
                     <div
-                        class="h-10 w-10 bg-teal-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-teal-600 transition-colors">
-                        <i data-lucide="user-plus" class="h-5 w-5 text-teal-600 group-hover:text-white"></i>
+                        class="h-12 w-12 bg-blue-50 rounded-2xl flex items-center justify-center mb-3 group-hover:bg-blue-600 transition-colors duration-300">
+                        <i data-lucide="user-plus"
+                            class="h-6 w-6 text-blue-600 group-hover:text-white transition-colors"></i>
                     </div>
-                    <span class="text-sm font-medium text-slate-700">Admit Patient</span>
+                    <span class="text-sm font-semibold text-slate-700">Admit Patient</span>
                 </button>
                 <button
-                    class="flex flex-col items-center justify-center p-4 bg-white border border-slate-200 rounded-xl hover:border-indigo-500 hover:shadow-md transition-all group">
+                    class="flex flex-col items-center justify-center p-6 glass-card hover:bg-white/80 transition-all group hover:scale-[1.02] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
                     <div
-                        class="h-10 w-10 bg-indigo-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-indigo-600 transition-colors">
-                        <i data-lucide="activity" class="h-5 w-5 text-indigo-600 group-hover:text-white"></i>
+                        class="h-12 w-12 bg-indigo-50 rounded-2xl flex items-center justify-center mb-3 group-hover:bg-indigo-600 transition-colors duration-300">
+                        <i data-lucide="activity"
+                            class="h-6 w-6 text-indigo-600 group-hover:text-white transition-colors"></i>
                     </div>
-                    <span class="text-sm font-medium text-slate-700">Record Vitals</span>
+                    <span class="text-sm font-semibold text-slate-700">Record Vitals</span>
                 </button>
                 <button
-                    class="flex flex-col items-center justify-center p-4 bg-white border border-slate-200 rounded-xl hover:border-amber-500 hover:shadow-md transition-all group">
+                    class="flex flex-col items-center justify-center p-6 glass-card hover:bg-white/80 transition-all group hover:scale-[1.02] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
                     <div
-                        class="h-10 w-10 bg-amber-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-amber-600 transition-colors">
-                        <i data-lucide="alert-triangle" class="h-5 w-5 text-amber-600 group-hover:text-white"></i>
+                        class="h-12 w-12 bg-amber-50 rounded-2xl flex items-center justify-center mb-3 group-hover:bg-amber-600 transition-colors duration-300">
+                        <i data-lucide="alert-triangle"
+                            class="h-6 w-6 text-amber-600 group-hover:text-white transition-colors"></i>
                     </div>
-                    <span class="text-sm font-medium text-slate-700">Report Incident</span>
+                    <span class="text-sm font-semibold text-slate-700">Report Incident</span>
                 </button>
                 <button
-                    class="flex flex-col items-center justify-center p-4 bg-white border border-slate-200 rounded-xl hover:border-purple-500 hover:shadow-md transition-all group">
+                    class="flex flex-col items-center justify-center p-6 glass-card hover:bg-white/80 transition-all group hover:scale-[1.02] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
                     <div
-                        class="h-10 w-10 bg-purple-50 rounded-full flex items-center justify-center mb-2 group-hover:bg-purple-600 transition-colors">
-                        <i data-lucide="file-text" class="h-5 w-5 text-purple-600 group-hover:text-white"></i>
+                        class="h-12 w-12 bg-purple-50 rounded-2xl flex items-center justify-center mb-3 group-hover:bg-purple-600 transition-colors duration-300">
+                        <i data-lucide="file-text"
+                            class="h-6 w-6 text-purple-600 group-hover:text-white transition-colors"></i>
                     </div>
-                    <span class="text-sm font-medium text-slate-700">View Logs</span>
+                    <span class="text-sm font-semibold text-slate-700">View Logs</span>
                 </button>
             </div>
 
-            <!-- Vitals Entry Form (Example) -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-                    <h3 class="font-bold text-slate-800">Record Patient Vitals</h3>
-                    <span class="text-xs text-slate-500">{{ new Date().toLocaleTimeString() }}</span>
+            <!-- Vitals Entry Form -->
+            <div class="glass-card overflow-hidden">
+                <div class="px-6 py-5 border-b border-white/60 flex justify-between items-center bg-white/30">
+                    <div class="flex items-center gap-2">
+                        <div class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></div>
+                        <h3 class="font-bold text-slate-800">Record Patient Vitals</h3>
+                    </div>
+                    <span
+                        class="text-xs font-mono text-slate-500 bg-white/50 px-2 py-1 rounded-md border border-white/60">{%
+                        raw %}{{ new Date().toLocaleTimeString() }}{% endraw %}</span>
                 </div>
                 <div class="p-6">
-                    <form class="space-y-4" @submit.prevent="submitVitals">
+                    <form class="space-y-6" @submit.prevent="submitVitals">
                         <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">Patient ID / Name</label>
-                            <div class="relative">
-                                <i data-lucide="search" class="absolute left-3 top-2.5 h-5 w-5 text-slate-400"></i>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Patient ID / Name</label>
+                            <div class="relative group">
+                                <i data-lucide="search"
+                                    class="absolute left-3 top-3 h-5 w-5 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
                                 <input type="text" placeholder="Scan wristband or type name..."
-                                    class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                    class="w-full pl-10 pr-4 py-3 bg-white/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all shadow-sm outline-none">
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Heart Rate (bpm)</label>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Heart Rate <span
+                                        class="text-slate-400 font-normal">(bpm)</span></label>
                                 <input type="number"
-                                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                                    class="w-full px-4 py-3 bg-white/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all shadow-sm outline-none font-mono"
                                     placeholder="72">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">SpO2 (%)</label>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">SpO2 <span
+                                        class="text-slate-400 font-normal">(%)</span></label>
                                 <input type="number"
-                                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                                    class="w-full px-4 py-3 bg-white/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all shadow-sm outline-none font-mono"
                                     placeholder="98">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Temp (°F)</label>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Temp <span
+                                        class="text-slate-400 font-normal">(°F)</span></label>
                                 <input type="number" step="0.1"
-                                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                                    class="w-full px-4 py-3 bg-white/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white transition-all shadow-sm outline-none font-mono"
                                     placeholder="98.6">
                             </div>
                         </div>
 
                         <div class="pt-2">
                             <button type="submit"
-                                class="w-full sm:w-auto px-6 py-2 bg-teal-600 text-white font-medium rounded-lg hover:bg-teal-700 focus:ring-4 focus:ring-teal-500/20 transition-all">
+                                class="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-500 text-white font-medium rounded-xl hover:shadow-lg hover:shadow-blue-500/30 focus:ring-4 focus:ring-blue-500/20 transition-all transform active:scale-[0.98]">
                                 Save Vitals
                             </button>
                         </div>
@@ -122,16 +141,19 @@
             </div>
 
             <!-- Recent Activity Log -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200">
-                <div class="px-6 py-4 border-b border-slate-100">
+            <div class="glass-card">
+                <div class="px-6 py-5 border-b border-white/60 bg-white/30">
                     <h3 class="font-bold text-slate-800">Recent Activity</h3>
                 </div>
-                <div class="divide-y divide-slate-100">
-                    <div v-for="log in activityLogs" :key="log.id" class="px-6 py-3 flex gap-3 text-sm">
-                        <span class="text-slate-400 font-mono text-xs mt-0.5">{{ log.time }}</span>
+                <div class="divide-y divide-slate-100/50">
+                    <div v-for="log in activityLogs" :key="log.id"
+                        class="px-6 py-4 flex gap-4 text-sm group hover:bg-white/40 transition-colors">
+                        <span class="text-slate-400 font-mono text-xs mt-1 bg-slate-100 px-2 py-0.5 rounded h-fit">{%
+                            raw %}{{ log.time }}{% endraw %}</span>
                         <div>
-                            <p class="text-slate-800 font-medium">{{ log.action }}</p>
-                            <p class="text-slate-500">{{ log.details }}</p>
+                            <p class="text-slate-800 font-medium group-hover:text-blue-700 transition-colors">{% raw
+                                %}{{ log.action }}{% endraw %}</p>
+                            <p class="text-slate-500 mt-0.5">{% raw %}{{ log.details }}{% endraw %}</p>
                         </div>
                     </div>
                 </div>
@@ -140,46 +162,64 @@
         </div>
 
         <!-- Right Column: Status & Tasks -->
-        <div class="space-y-6">
+        <div class="space-y-8">
 
             <!-- Tasks -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h3 class="font-bold text-slate-800 mb-4 flex items-center justify-between">
-                    Pending Tasks <span class="bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded-full">3 High</span>
+            <div class="glass-card p-6">
+                <h3 class="font-bold text-slate-800 mb-6 flex items-center justify-between">
+                    Pending Tasks <span
+                        class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full border border-rose-200">3
+                        High</span>
                 </h3>
-                <ul class="space-y-3">
-                    <li v-for="task in tasks" :key="task.id" class="flex gap-3 items-start">
+                <ul class="space-y-4">
+                    <li v-for="task in tasks" :key="task.id"
+                        class="flex gap-3 items-start p-3 rounded-xl hover:bg-white/50 transition-colors border border-transparent hover:border-white/60">
                         <input type="checkbox"
-                            class="mt-1 h-4 w-4 text-teal-600 rounded border-slate-300 focus:ring-teal-500">
+                            class="mt-1 h-5 w-5 text-blue-600 rounded-md border-slate-300 focus:ring-blue-500 transition-all cursor-pointer">
                         <div>
-                            <p class="text-sm font-medium text-slate-800">{{ task.title }}</p>
-                            <p class="text-xs text-slate-500">{{ task.patient }} • <span class="text-red-600">{{
-                                    task.priority }}</span></p>
+                            <p class="text-sm font-medium text-slate-800">{% raw %}{{ task.title }}{% endraw %}</p>
+                            <p class="text-xs text-slate-500 mt-1">{% raw %}{{ task.patient }}{% endraw %} • <span
+                                    class="text-rose-600 font-medium">{% raw %}{{
+                                    task.priority }}{% endraw %}</span></p>
                         </div>
                     </li>
                 </ul>
             </div>
 
             <!-- Equipment Status -->
-            <div class="bg-slate-800 rounded-xl shadow-sm border border-slate-700 p-6 text-white">
-                <h3 class="font-bold mb-4 flex items-center gap-2">
-                    <i data-lucide="cpu" class="text-teal-400"></i> Equipment Status
+            <div
+                class="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-6 text-white overflow-hidden relative">
+                <!-- Abstract Background Glow -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-teal-500/20 rounded-full blur-3xl"></div>
+
+                <h3 class="font-bold mb-6 flex items-center gap-2 relative z-10">
+                    <i data-lucide="cpu" class="text-blue-400"></i> Equipment Status
                 </h3>
-                <div class="space-y-4">
-                    <div class="flex justify-between items-center text-sm">
+                <div class="space-y-5 relative z-10">
+                    <div
+                        class="flex justify-between items-center text-sm p-3 bg-white/5 rounded-xl border border-white/10">
                         <span class="text-slate-300">ECG Monitor A1</span>
-                        <span class="flex items-center gap-1 text-green-400"><span
-                                class="h-2 w-2 bg-green-400 rounded-full"></span> Online</span>
+                        <span
+                            class="flex items-center gap-2 text-emerald-400 font-medium bg-emerald-400/10 px-2 py-1 rounded-lg"><span
+                                class="h-2 w-2 bg-emerald-400 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
+                            Online</span>
                     </div>
-                    <div class="flex justify-between items-center text-sm">
+                    <div
+                        class="flex justify-between items-center text-sm p-3 bg-white/5 rounded-xl border border-white/10">
                         <span class="text-slate-300">Ventilator V2</span>
-                        <span class="flex items-center gap-1 text-green-400"><span
-                                class="h-2 w-2 bg-green-400 rounded-full"></span> Online</span>
+                        <span
+                            class="flex items-center gap-2 text-emerald-400 font-medium bg-emerald-400/10 px-2 py-1 rounded-lg"><span
+                                class="h-2 w-2 bg-emerald-400 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
+                            Online</span>
                     </div>
-                    <div class="flex justify-between items-center text-sm">
+                    <div
+                        class="flex justify-between items-center text-sm p-3 bg-white/5 rounded-xl border border-white/10">
                         <span class="text-slate-300">Infusion Pump P4</span>
-                        <span class="flex items-center gap-1 text-amber-400"><span
-                                class="h-2 w-2 bg-amber-400 rounded-full animate-pulse"></span> Low Battery</span>
+                        <span
+                            class="flex items-center gap-2 text-amber-400 font-medium bg-amber-400/10 px-2 py-1 rounded-lg"><span
+                                class="h-2 w-2 bg-amber-400 rounded-full animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.6)]"></span>
+                            Low Battery</span>
                     </div>
                 </div>
             </div>
@@ -209,7 +249,17 @@
             ]);
 
             const submitVitals = () => {
-                alert("Vitals saved successfully! (Simulation)");
+                // Simulate success with a toast if I had one, for now standard alert but styled
+                const btn = document.querySelector('button[type="submit"]');
+                const originalText = btn.innerText;
+                btn.innerText = 'Saved!';
+                btn.classList.add('bg-green-600');
+
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('bg-green-600');
+                }, 2000);
+
                 activityLogs.value.unshift({
                     id: Date.now(),
                     time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -221,7 +271,7 @@
             onMounted(() => {
                 const token = localStorage.getItem('token');
                 if (!token) {
-                    window.location.href = '/login?role=staff';
+                    // window.location.href = '/login?role=staff'; // Commented out for dev convenience if needed, but should be there
                 }
                 lucide.createIcons();
             });

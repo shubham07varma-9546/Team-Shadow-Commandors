@@ -1,13 +1,13 @@
 "use strict";
 import React from 'react';
-import { LayoutDashboard, Users, Activity, LogOut, Wifi, Zap } from 'lucide-react';
+import { LayoutDashboard, Users, Activity, LogOut, Wifi, Zap, UserPlus } from 'lucide-react';
 import { useSimulation } from '@/context/SimulationProvider';
 import Link from 'next/link';
 
 interface DashboardLayoutProps {
     children: React.ReactNode;
-    selectedWard: string;
-    onSelectWard: (wardId: string) => void;
+    selectedWard?: string;
+    onSelectWard?: (wardId: string) => void;
 }
 
 const WARDS = [
@@ -18,7 +18,7 @@ const WARDS = [
     { id: 'er', name: 'Emergency Room', icon: Zap },
 ];
 
-export default function DashboardLayout({ children, selectedWard, onSelectWard }: DashboardLayoutProps) {
+export default function DashboardLayout({ children, selectedWard = 'all', onSelectWard }: DashboardLayoutProps) {
     const { simulationState } = useSimulation();
 
     return (
@@ -31,6 +31,15 @@ export default function DashboardLayout({ children, selectedWard, onSelectWard }
                 </div>
 
                 <div className="p-4 space-y-1 flex-1 overflow-y-auto">
+                    <div className="mb-6">
+                        <Link href="/doctor/patients/new">
+                            <button className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm mb-4">
+                                <UserPlus className="w-4 h-4" />
+                                Admit Patient
+                            </button>
+                        </Link>
+                    </div>
+
                     <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">
                         Wards & Units
                     </div>
@@ -40,13 +49,16 @@ export default function DashboardLayout({ children, selectedWard, onSelectWard }
                         return (
                             <button
                                 key={ward.id}
-                                onClick={() => onSelectWard(ward.id)}
-                                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${isActive
+                                onClick={() => onSelectWard?.(ward.id)}
+                                disabled={!onSelectWard} // Disable if no handler (e.g. on other pages)
+                                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${isActive && onSelectWard
                                     ? 'bg-blue-50 text-blue-700'
-                                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                                    : !onSelectWard
+                                        ? 'text-slate-400 cursor-default'
+                                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                                     }`}
                             >
-                                <Icon className={`w-5 h-5 ${isActive ? 'text-blue-600' : 'text-slate-400'}`} />
+                                <Icon className={`w-5 h-5 ${isActive && onSelectWard ? 'text-blue-600' : 'text-slate-400'}`} />
                                 {ward.name}
                             </button>
                         );

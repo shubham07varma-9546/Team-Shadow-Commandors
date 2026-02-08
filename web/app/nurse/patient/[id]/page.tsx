@@ -59,7 +59,7 @@ export default function PatientMonitor({ params }: { params: Promise<{ id: strin
         setEscalationStatus("sent");
         setIsEscalating(false);
 
-        toast.success(`Emergency Alert sent to Dr. ${patient.assignedDoctor}`, {
+        toast.success(`Emergency Alert sent to Dr. ${patient.attendingDoctor}`, {
             description: "Response expected in < 2 mins"
         });
 
@@ -87,7 +87,7 @@ export default function PatientMonitor({ params }: { params: Promise<{ id: strin
     const handleSendMessage = () => {
         setMessageOpen(false);
         toast.success("Message Sent", {
-            description: `Dr. ${patient.assignedDoctor} will be notified.`
+            description: `Dr. ${patient.attendingDoctor} will be notified.`
         });
         setMessageText("");
     };
@@ -126,7 +126,7 @@ export default function PatientMonitor({ params }: { params: Promise<{ id: strin
                     onAcknowledge={handleAcknowledge}
                     onEscalate={handleEscalate}
                     isEscalating={isEscalating}
-                    doctorName={patient.assignedDoctor}
+                    doctorName={patient.attendingDoctor}
                     escalationStatus={escalationStatus}
                 />
             )}
@@ -180,7 +180,7 @@ export default function PatientMonitor({ params }: { params: Promise<{ id: strin
                         </DialogTrigger>
                         <DialogContent>
                             <DialogHeader>
-                                <DialogTitle>Message Dr. {patient.assignedDoctor}</DialogTitle>
+                                <DialogTitle>Message Dr. {patient.attendingDoctor}</DialogTitle>
                                 <DialogDescription>
                                     Send a quick note or update regarding patient {patient.name}.
                                 </DialogDescription>

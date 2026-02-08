@@ -58,13 +58,20 @@ export interface Patient {
     name: string;
     age: number;
     gender: "Male" | "Female" | "Other";
+    contactNumber?: string; // New
     ward: string;
     bed: string;
     status: PatientStatus;
+    admissionDate: string; // New (standardized)
+    attendingDoctor: string; // New (renamed from assignedDoctor)
+    symptoms?: string; // New
+    medicalHistory?: string; // New
+    allergies?: string; // New
+    diagnosis?: string; // Existing/New implicit
     vitals: Vitals;
     history: Vitals[]; // For charts
     alerts: Alert[];
-    assignedDoctor: string;
+    // assignedDoctor: string; // Deprecated, mapped to attendingDoctor
     billing: BillItem[];
     dischargeRequest: DischargeRequest;
     medications: Medication[];
@@ -77,9 +84,15 @@ export const initialPatients: Patient[] = [
         name: "James Wilson",
         age: 65,
         gender: "Male",
+        contactNumber: "+1 (555) 0123-4567",
         ward: "ICU-A",
         bed: "01",
         status: "Stable",
+        admissionDate: "2024-02-14T08:30:00Z",
+        attendingDoctor: "Dr. Sarah Chen",
+        symptoms: "Shortness of breath, chest pain",
+        medicalHistory: "Hypertension, T2 Diabetes",
+        allergies: "Penicillin",
         vitals: {
             heartRate: 72,
             bloodPressureSys: 120,
@@ -90,7 +103,6 @@ export const initialPatients: Patient[] = [
         },
         history: [],
         alerts: [],
-        assignedDoctor: "Dr. Sarah Chen",
         billing: [
             { id: "b1", description: "Initial Consultation", cost: 150, timestamp: new Date().toISOString() },
             { id: "b2", description: "Blood Test Panel", cost: 200, timestamp: new Date().toISOString() }
@@ -140,9 +152,15 @@ export const initialPatients: Patient[] = [
         name: "Maria Garcia",
         age: 54,
         gender: "Female",
+        contactNumber: "+1 (555) 9876-5432",
         ward: "ICU-A",
         bed: "02",
         status: "Warning",
+        admissionDate: "2024-02-15T10:15:00Z",
+        attendingDoctor: "Dr. Ahmed Khan",
+        symptoms: "High fever, dizziness",
+        medicalHistory: "None",
+        allergies: "None",
         vitals: {
             heartRate: 95,
             bloodPressureSys: 145,
@@ -161,7 +179,6 @@ export const initialPatients: Patient[] = [
                 acknowledged: false,
             },
         ],
-        assignedDoctor: "Dr. Ahmed Khan",
         billing: [],
         dischargeRequest: { status: "none" },
         medications: [],
@@ -172,9 +189,15 @@ export const initialPatients: Patient[] = [
         name: "Robert Johnson",
         age: 78,
         gender: "Male",
+        contactNumber: "+1 (555) 1111-2222",
         ward: "ICU-B",
         bed: "01",
         status: "Critical",
+        admissionDate: "2024-02-16T05:00:00Z",
+        attendingDoctor: "Dr. Emily Davis",
+        symptoms: "Unconscious, shallow breathing",
+        medicalHistory: "COPD, Heart Failure",
+        allergies: "Sulfa drugs",
         vitals: {
             heartRate: 45,
             bloodPressureSys: 85,
@@ -200,7 +223,6 @@ export const initialPatients: Patient[] = [
                 acknowledged: false,
             },
         ],
-        assignedDoctor: "Dr. Emily Davis",
         billing: [],
         dischargeRequest: { status: "none" },
         medications: [],
@@ -211,9 +233,15 @@ export const initialPatients: Patient[] = [
         name: "Linda Taylor",
         age: 42,
         gender: "Female",
+        contactNumber: "+1 (555) 3333-4444",
         ward: "Gen-A",
         bed: "05",
         status: "Stable",
+        admissionDate: "2024-02-16T14:20:00Z",
+        attendingDoctor: "Dr. Sarah Chen",
+        symptoms: "Mild concussion",
+        medicalHistory: "Migraines",
+        allergies: "Latex",
         vitals: {
             heartRate: 68,
             bloodPressureSys: 118,
@@ -224,7 +252,6 @@ export const initialPatients: Patient[] = [
         },
         history: [],
         alerts: [],
-        assignedDoctor: "Dr. Sarah Chen",
         billing: [],
         dischargeRequest: { status: "none" },
         medications: [],
